@@ -53,6 +53,11 @@ python3Packages.buildPythonApplication rec {
     cryptography
   ];
 
+  nativeCheckInputs = with python3Packages; [
+    pytestCheckHook
+    pytest-asyncio
+  ];
+
   pythonImportsCheck = [ "mcpo" ];
 
   meta = with lib; {
